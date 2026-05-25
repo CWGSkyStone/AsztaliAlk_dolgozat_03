@@ -1,15 +1,17 @@
 package dev.skystone;
 
+import java.time.LocalDate;
+
 public class Crop {
     private Integer id;
     private String name;
     private String vineyard;
     private int quantity;
-    private int year;
+    private LocalDate year;
     public Crop() {
     }
 
-    public Crop(Integer id, String name, int year, String vineyard, int quantity) {
+    public Crop(Integer id, String name, LocalDate year, String vineyard, int quantity) {
         this.id = id;
         this.name = name;
         this.year = year;
@@ -33,11 +35,11 @@ public class Crop {
         this.name = name;
     }
 
-    public int getYear() {
+    public LocalDate getYear() {
         return year;
     }
 
-    public void setYear(int year) {
+    public void setYear(LocalDate year) {
         this.year = year;
     }
 

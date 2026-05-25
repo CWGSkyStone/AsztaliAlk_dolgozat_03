@@ -2,6 +2,7 @@ package dev.skystone;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -18,8 +19,11 @@ public class FileHandler {
 
     private static List<Crop> tryReadContent() throws FileNotFoundException {
         List<Crop> CropList = new ArrayList<>();
-        File file = new File("jaribt.txt");
+        File file = new File("termes.txt");
         try (Scanner sc = new Scanner(file, "utf8")) {
+            if (sc.hasNextLine()) {
+                sc.nextLine();
+            }
             while (sc.hasNext()) {
                 String line = sc.nextLine();
                 String[] parts = line.split(":");
@@ -28,7 +32,7 @@ public class FileHandler {
                 Crop.setName(parts[1]);
                 Crop.setVineyard(parts[2]);
                 Crop.setQuantity(Integer.parseInt(parts[3]));
-                Crop.setYear(Integer.parseInt(parts[4]));
+                Crop.setYear(LocalDate.parse(parts[4]));
                 CropList.add(Crop);
             }
         }
